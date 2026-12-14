@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { width: 300px; margin: 0; font: 13px/1.4 system-ui, sans-serif; background: #121212; color: #eee; }
+    header { padding: 12px 14px; font-weight: 700; font-size: 15px;
+             background: linear-gradient(135deg, #f58529, #dd2a7b 50%, #8134af); color: #fff; }
+    section { padding: 12px 14px; border-bottom: 1px solid #262626; }
+    label { display: block; margin-bottom: 8px; }
+    input[type=text] { width: 100%; box-sizing: border-box; padding: 7px 8px; margin-top: 4px;
+                       border-radius: 6px; border: 1px solid #333; background: #1e1e1e; color: #eee; }
+    .row { display: flex; align-items: center; gap: 8px; }
+    .hint { color: #888; font-size: 11px; word-break: break-all; }
+    button { width: 100%; padding: 9px; border: 0; border-radius: 8px; cursor: pointer;
+             font-weight: 600; color: #fff; background: #0095f6; }
+    button:hover { background: #1877f2; }
+    #status { margin-top: 8px; min-height: 16px; font-size: 12px; }
+    #status.err { color: #ff6b6b; } #status.ok { color: #4ade80; }
+    ul { list-style: none; margin: 0; padding: 0; max-height: 170px; overflow-y: auto; }
+    li { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid #1f1f1f; }
+    li span:last-child { color: #888; }
+    h4 { margin: 0 0 6px; font-size: 12px; color: #aaa; text-transform: uppercase; letter-spacing: .04em; }
+  </style>
+</head>
+<body>
+  <header>IG Downloader</header>
+
+  <section>
+    <button id="dlCurrent">Download current post / reel / story</button>
+    <div id="status"></div>
+  </section>
+
+  <section>
+    <label>Folder inside Downloads
+      <input type="text" id="baseFolder" placeholder="Instagram">
+    </label>
+    <label class="row"><input type="checkbox" id="includeDate"> Add post date to file names</label>
+    <div class="hint" id="preview"></div>
+  </section>
+
+  <section>
+    <h4>Recent downloads</h4>
+    <ul id="history"><li><span class="hint">Nothing yet</span></li></ul>
+  </section>
+
+  <script src="popup.js"></script>
+</body>
+</html>

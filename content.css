@@ -1,0 +1,83 @@
+.igdl-btn {
+  position: absolute !important;
+  top: 10px !important;
+  right: 10px !important;
+  z-index: 2147483000 !important;
+  width: 38px !important;
+  height: 38px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  border-radius: 50% !important;
+  background: rgba(0, 0, 0, 0.55) !important;
+  color: #fff !important;
+  cursor: pointer !important;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  opacity: 0.85;
+  transition: transform 0.15s ease, opacity 0.15s ease, background 0.15s ease;
+  pointer-events: auto !important;
+}
+.igdl-btn:hover {
+  opacity: 1;
+  transform: scale(1.08);
+  background: linear-gradient(135deg, #f58529, #dd2a7b 50%, #8134af) !important;
+}
+.igdl-btn[data-state='done'] { background: #1f9d55 !important; opacity: 1; }
+.igdl-btn[data-state='error'] { background: #d93025 !important; opacity: 1; }
+.igdl-btn[data-state='busy'] { cursor: progress !important; }
+.igdl-btn svg { display: block; pointer-events: none; }
+
+.igdl-spin { animation: igdl-rot 0.8s linear infinite; }
+@keyframes igdl-rot { to { transform: rotate(360deg); } }
+
+#igdl-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translate(-50%, 20px);
+  z-index: 2147483647;
+  max-width: 90vw;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: #262626;
+  color: #fff;
+  font: 500 13px/1.4 -apple-system, system-ui, sans-serif;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+#igdl-toast.igdl-show { opacity: 1; transform: translate(-50%, 0); }
+#igdl-toast.igdl-err { background: #b3261e; }
+
+/* smaller button on grid thumbnails */
+.igdl-btn.igdl-tile-btn {
+  top: 8px !important;
+  right: 8px !important;
+  width: 32px !important;
+  height: 32px !important;
+}
+.igdl-btn.igdl-tile-btn svg { width: 17px; height: 17px; }
+
+/* "Download all" pill on account pages */
+#igdl-all {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 2147483000;
+  padding: 11px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f58529, #dd2a7b 50%, #8134af);
+  color: #fff;
+  font: 600 14px/1 -apple-system, system-ui, sans-serif;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s ease;
+}
+#igdl-all:hover { transform: translateY(-2px); }
+#igdl-all.igdl-running { background: #262626; }
